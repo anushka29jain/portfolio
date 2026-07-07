@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0F172A;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(108,99,255,0.25), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 20%, rgba(168,85,247,0.12), transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6C63FF, #A855F7);
+  border-radius: 8px;
+}
+
+::selection {
+  background: #8B5CF6;
+  color: #fff;
+}
+
+/* Utility layer */
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  .glow-border {
+    @apply border border-primary-light/30 hover:border-primary-light/70 transition-colors duration-300;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-light to-accent;
+  }
+
+  .gradient-text-animated {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-cyan bg-[length:200%_auto] animate-gradient;
+  }
+
+  .section-padding {
+    @apply px-6 sm:px-10 lg:px-24 py-24 md:py-32;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 px-7 py-3 rounded-full font-heading font-medium text-sm tracking-wide
+    bg-gradient-to-r from-primary to-accent text-white shadow-glow
+    transition-all duration-300 hover:shadow-glow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply relative inline-flex items-center gap-2 px-7 py-3 rounded-full font-heading font-medium text-sm tracking-wide
+    border border-white/20 text-slate-200 hover:border-primary-light/70 hover:text-white
+    transition-all duration-300 hover:-translate-y-0.5 glass;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-heading tracking-[0.25em] uppercase text-primary-light/90;
+  }
+
+  .section-heading {
+    @apply font-display font-bold text-3xl sm:text-4xl md:text-5xl text-white leading-tight;
+  }
+}
+
+/* Custom cursor (desktop only) */
+.cursor-dot,
+.cursor-ring {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 1024px), (hover: none) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
